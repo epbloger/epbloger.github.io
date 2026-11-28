@@ -1,0 +1,9 @@
+(()=>{"use strict";
+const button=document.getElementById("language");let language="ru";
+try{const saved=localStorage.getItem("moorkis-lang");if(saved==="en"||saved==="ru")language=saved}catch{}
+function setLanguage(lang){language=lang;document.documentElement.lang=lang;for(const el of document.querySelectorAll("[data-ru][data-en]"))el.textContent=el.dataset[lang];button.textContent=lang==="ru"?"EN":"RU";button.setAttribute("aria-label",lang==="ru"?"Switch to English":"Переключить на русский");document.title=lang==="ru"?"MOORKIS — Moorkis Development":"MOORKIS — Independent Developer";try{localStorage.setItem("moorkis-lang",lang)}catch{}}
+setLanguage(language);button.addEventListener("click",()=>setLanguage(language==="ru"?"en":"ru"));
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+if("IntersectionObserver"in window&&!reduced.matches){const io=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add("shown");io.unobserve(entry.target)}},{threshold:.09,rootMargin:"0px 0px -15px 0px"});document.documentElement.classList.add("motion");document.querySelectorAll(".reveal").forEach(el=>io.observe(el));reduced.addEventListener?.("change",e=>{if(e.matches){document.documentElement.classList.remove("motion");io.disconnect()}})}
+if("IntersectionObserver"in window){const links=[...document.querySelectorAll("nav a")];const sections=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){for(const link of links){if(link.getAttribute("href")==="#"+entry.target.id)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current")}}},{rootMargin:"-20% 0px -55% 0px"});sections.forEach(s=>observer.observe(s))}
+})();
